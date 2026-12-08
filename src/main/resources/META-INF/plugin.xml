@@ -1,0 +1,77 @@
+<idea-plugin>
+    <id>tech.neckrez.cloud</id>
+    <name>Neckrez Cloud</name>
+    <vendor email="support@neckrez.tech" url="https://neckrez.tech">Neckrez</vendor>
+
+    <description><![CDATA[
+<p>Manage your <a href="https://neckrez.tech">Neckrez</a> servers without leaving the IDE.
+Neckrez rents VPS, dedicated CPU, bare metal and GPU servers on Vultr, DigitalOcean, Linode and more,
+paid in crypto from one prepaid balance, billed by the hour, no KYC.</p>
+<ul>
+  <li><b>Neckrez tool window</b>: every server with status, IP, location and hourly price; details in the tooltip.</li>
+  <li><b>Create a server</b>: provider, location, plan, OS and an SSH key from <code>~/.ssh</code>, from the live catalogue.</li>
+  <li><b>Right-click a server</b>: copy IP or SSH command, start, stop, reboot, rename, delete, open in the dashboard.</li>
+  <li><b>Balance</b> in the status bar; click to top up.</li>
+  <li>Refreshes by itself while a server is installing or rebooting.</li>
+</ul>
+<p>Getting started: create an API key at <a href="https://neckrez.tech/dashboard/api-keys">neckrez.tech/dashboard/api-keys</a>,
+open the Neckrez tool window and click <i>Set API key</i>. The key is kept in the IDE password safe.</p>
+<p>Also available: <a href="https://neckrez.tech/docs/sdk">Python and JavaScript SDKs, CLI, VS Code extension, GitHub Action, Terraform provider and MCP server</a>.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="tech.neckrez.jetbrains.NeckrezSettings"/>
+        <applicationService serviceImplementation="tech.neckrez.jetbrains.NeckrezService"/>
+        <toolWindow id="Neckrez" anchor="right" icon="/icons/neckrez.svg"
+                    factoryClass="tech.neckrez.jetbrains.ServersToolWindowFactory"/>
+        <statusBarWidgetFactory id="NeckrezBalance" implementation="tech.neckrez.jetbrains.BalanceWidgetFactory" order="first"/>
+        <applicationConfigurable parentId="tools" id="tech.neckrez.settings" displayName="Neckrez"
+                                 instance="tech.neckrez.jetbrains.NeckrezConfigurable"/>
+        <notificationGroup id="Neckrez" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="Neckrez.Refresh" class="tech.neckrez.jetbrains.RefreshAction" text="Refresh" description="Reload Neckrez servers"
+                icon="AllIcons.Actions.Refresh"/>
+        <action id="Neckrez.CreateServer" class="tech.neckrez.jetbrains.CreateServerAction" text="Create Server…"
+                description="Create a Neckrez server" icon="AllIcons.General.Add"/>
+        <action id="Neckrez.SetApiKey" class="tech.neckrez.jetbrains.SetApiKeyAction" text="Set API Key…"
+                description="Save a Neckrez API key in the password safe"/>
+        <action id="Neckrez.RemoveApiKey" class="tech.neckrez.jetbrains.RemoveApiKeyAction" text="Remove API Key"
+                description="Forget the saved Neckrez API key"/>
+        <action id="Neckrez.OpenDashboard" class="tech.neckrez.jetbrains.OpenDashboardAction" text="Open Dashboard"
+                description="Open the Neckrez dashboard in the browser"/>
+        <action id="Neckrez.TopUp" class="tech.neckrez.jetbrains.TopUpAction" text="Top Up Balance"
+                description="Top up the Neckrez balance with crypto"/>
+        <action id="Neckrez.OpenDocs" class="tech.neckrez.jetbrains.OpenDocsAction" text="Documentation"
+                description="Neckrez SDKs and API documentation"/>
+
+        <group id="Neckrez.Toolbar">
+            <reference ref="Neckrez.Refresh"/>
+            <reference ref="Neckrez.CreateServer"/>
+            <group id="Neckrez.More" text="More" popup="true" icon="AllIcons.Actions.More">
+                <reference ref="Neckrez.SetApiKey"/>
+                <reference ref="Neckrez.RemoveApiKey"/>
+                <separator/>
+                <reference ref="Neckrez.OpenDashboard"/>
+                <reference ref="Neckrez.TopUp"/>
+                <reference ref="Neckrez.OpenDocs"/>
+            </group>
+        </group>
+
+        <group id="Neckrez.ServerPopup">
+            <action id="Neckrez.CopyIp" class="tech.neckrez.jetbrains.CopyIpAction" text="Copy IP Address" icon="AllIcons.Actions.Copy"/>
+            <action id="Neckrez.CopySsh" class="tech.neckrez.jetbrains.CopySshAction" text="Copy SSH Command"/>
+            <separator/>
+            <action id="Neckrez.Start" class="tech.neckrez.jetbrains.StartAction" text="Start" icon="AllIcons.Actions.Execute"/>
+            <action id="Neckrez.Stop" class="tech.neckrez.jetbrains.StopAction" text="Stop…" icon="AllIcons.Actions.Suspend"/>
+            <action id="Neckrez.Reboot" class="tech.neckrez.jetbrains.RebootAction" text="Reboot" icon="AllIcons.Actions.Restart"/>
+            <action id="Neckrez.Rename" class="tech.neckrez.jetbrains.RenameAction" text="Rename…"/>
+            <separator/>
+            <action id="Neckrez.OpenInDashboard" class="tech.neckrez.jetbrains.OpenInDashboardAction" text="Open in Dashboard"/>
+            <action id="Neckrez.Delete" class="tech.neckrez.jetbrains.DeleteAction" text="Delete…"/>
+        </group>
+    </actions>
+</idea-plugin>
