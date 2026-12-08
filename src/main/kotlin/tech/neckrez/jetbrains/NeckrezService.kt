@@ -36,7 +36,7 @@ class NeckrezService : Disposable {
     }
 
     private fun fire() {
-        ApplicationManager.getApplication().invokeLater({ listeners.forEach { it() } }, ModalityState.any())
+        ApplicationManager.getApplication().invokeLater({ listeners.forEach { it() } }, ModalityState.nonModal())
     }
 
     /** Reloads servers and balance in the background. */

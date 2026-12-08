@@ -43,7 +43,7 @@ class NeckrezSettings : PersistentStateComponent<NeckrezSettings.State> {
 
     companion object {
         private val ATTRIBUTES = CredentialAttributes(generateServiceName("Neckrez", "API key"))
-        const val USER_AGENT = "neckrez-jetbrains/0.1.0"
+        const val USER_AGENT = "neckrez-jetbrains/0.1.1"
 
         fun getInstance(): NeckrezSettings = ApplicationManager.getApplication().getService(NeckrezSettings::class.java)
     }

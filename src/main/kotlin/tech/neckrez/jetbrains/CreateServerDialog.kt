@@ -30,6 +30,8 @@ class CreateServerDialog(project: Project?, private val catalog: Catalog) : Dial
     init {
         title = "New Neckrez Server"
         setOKButtonText("Create")
+        // Creating a server costs money: Enter must not press Create, only a click does.
+        okAction.putValue(DEFAULT_ACTION, null)
 
         providerBox.renderer = listRenderer { it.name }
         locationBox.renderer = listRenderer { "${it.city} (${it.code}${it.country?.let { c -> ", $c" } ?: ""})" }

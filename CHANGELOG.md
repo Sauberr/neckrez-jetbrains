@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-08
+
+- Enter no longer presses Create in the New Server dialog. A server is created only by clicking Create.
+- Tool window updates no longer run inside modal dialogs (fixes a "Write-unsafe context" error in the IDE log).
+
 ## 0.1.0 — 2026-12-08
 
 First release.

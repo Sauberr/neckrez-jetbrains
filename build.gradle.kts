@@ -28,6 +28,7 @@ intellijPlatform {
             untilBuild = provider { null }
         }
         changeNotes = """
+            <p>0.1.1: Enter no longer presses Create in the New Server dialog; only a click creates a server.</p>
             <p>0.1.0: first release. Servers tool window, create, start, stop, reboot, rename, delete,
             copy IP and SSH command, balance in the status bar.</p>
         """.trimIndent()
